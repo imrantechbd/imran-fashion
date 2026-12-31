@@ -4,348 +4,727 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Imran Fashion - Shop, Buy & Sell Marketplace and Free Donation in Bangladesh.">
+<meta name="theme-color" content="#00563f">
+<meta name="description" content="Imran Fashion - বাংলাদেশের দেশীয় শপ, Buy & Sell Marketplace এবং Free Donation।">
 <title>Imran Fashion | Shop • Marketplace • Donation</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root {
+:root{
   --green:#006a4e;
-  --dark:#004b38;
-  --red:#f42a41;
-  --light:#f2f8f4;
-  --text:#203128;
+  --deep:#004b36;
+  --dark:#003c2c;
+  --red:#e51b35;
+  --gold:#e9b949;
+  --cream:#fbf8ef;
+  --light:#eff7ef;
+  --ink:#173b2d;
+  --muted:#64756a;
+  --white:#fff;
+  --shadow:0 8px 25px rgba(0,60,40,.09);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  font-family:Arial,"Noto Sans Bengali",sans-serif;
-  background:#f7faf8;color:var(--text)
+  background:var(--cream);
+  color:var(--ink);
+  font-family:"Hind Siliguri",sans-serif;
+  font-size:16px;
 }
 a{text-decoration:none;color:inherit}
 button,input,select,textarea{font:inherit}
-.top{
-  background:var(--dark);color:white;
-  text-align:center;padding:9px;font-size:14px
+button,a{-webkit-tap-highlight-color:transparent}
+img{max-width:100%;display:block}
+
+.topbar{
+  background:var(--dark);
+  color:white;
+  padding:7px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  font-size:13px;
 }
-header{
-  background:white;padding:15px 5%;
-  display:flex;align-items:center;
-  justify-content:space-between;gap:15px;flex-wrap:wrap
+.top-links{display:flex;gap:18px}
+.top-links a:hover{color:#ffd66b}
+
+.header{
+  background:#fffdf8;
+  padding:15px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  border-bottom:1px solid #e7e4d9;
 }
-.logo{font-size:29px;font-weight:900;color:var(--green)}
-.logo span{color:var(--red)}
-.tagline{font-size:12px;letter-spacing:1px;color:#555}
-.search{display:flex;flex:1;max-width:470px}
+.brand{display:flex;align-items:center;gap:11px;min-width:230px}
+.brand-mark{
+  width:55px;height:55px;
+  display:grid;place-items:center;
+  border:3px solid var(--green);
+  border-radius:50% 50% 50% 12%;
+  color:var(--green);
+  font-size:30px;
+}
+.brand-name{
+  font-size:30px;
+  font-weight:800;
+  line-height:1;
+  color:var(--green);
+}
+.brand-name span{color:var(--red)}
+.brand-sub{
+  font-size:12px;
+  letter-spacing:1px;
+  color:#777;
+  margin-top:6px;
+}
+.search{
+  display:flex;
+  max-width:480px;
+  flex:1;
+  border:1px solid #d8dfd7;
+  border-radius:30px;
+  overflow:hidden;
+  background:white;
+  box-shadow:0 3px 10px #00000008;
+}
 .search input{
-  width:100%;padding:12px;border:1px solid #ccd9d1;
-  border-radius:9px 0 0 9px;min-width:0
+  border:0;outline:0;
+  padding:13px 18px;
+  min-width:0;flex:1;
+  background:transparent;
 }
 .search button{
-  background:var(--green);color:white;border:0;
-  padding:0 18px;border-radius:0 9px 9px 0;cursor:pointer
+  border:0;background:var(--green);
+  color:white;padding:0 22px;
+  cursor:pointer;font-size:20px;
+}
+.header-contact{
+  background:var(--red);
+  color:white;
+  padding:11px 20px;
+  border-radius:9px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.nav{
+  background:var(--green);
+  color:white;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  padding:7px 3%;
+  gap:5px;
+}
+.nav a{
+  padding:10px 17px;
+  border-radius:25px;
+  font-weight:600;
+  transition:.2s;
+}
+.nav a:hover,.nav a.active{
+  background:var(--red);
+}
+.hero{
+  position:relative;
+  min-height:380px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  padding:55px 20px;
+  overflow:hidden;
+  background:
+    linear-gradient(90deg,rgba(0,57,39,.93),rgba(0,87,59,.77),rgba(0,57,39,.62)),
+    url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1800") center/cover;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-bottom:5px solid var(--gold);
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.hero-flag{font-size:34px;margin-bottom:8px}
+.hero h1{
+  font-size:clamp(42px,7vw,76px);
+  line-height:1.1;
+  margin:0;
+  font-weight:800;
+  text-shadow:0 3px 10px #0005;
+}
+.hero h1 span{color:#ff4054}
+.hero h2{
+  font-size:clamp(23px,3.3vw,36px);
+  color:#ffda54;
+  margin:13px 0;
+}
+.hero p{font-size:20px;margin:12px 0 24px}
+.hero-buttons{
+  display:flex;justify-content:center;
+  flex-wrap:wrap;gap:12px;
 }
 .btn{
-  display:inline-block;background:var(--red);
-  color:white;padding:11px 17px;border:0;
-  border-radius:8px;font-weight:bold;cursor:pointer
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:12px 23px;
+  background:var(--red);
+  color:white;
+  border:0;border-radius:9px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
 }
+.btn:hover{transform:translateY(-2px);filter:brightness(.95)}
 .btn.green{background:var(--green)}
-nav{
-  background:var(--green);color:white;
-  display:flex;justify-content:center;
-  flex-wrap:wrap;padding:9px;gap:5px
+.btn.outline{
+  background:transparent;
+  border:1px solid white;
 }
-nav a{padding:10px;border-radius:7px;font-weight:bold}
-nav a:hover{background:var(--red)}
-.hero{
-  min-height:300px;color:white;
-  display:flex;align-items:center;justify-content:center;
-  text-align:center;padding:35px 15px;
+.container{max-width:1240px;margin:auto;padding:28px 22px}
+.intro-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  margin-top:-2px;
+}
+.intro-card{
+  display:flex;align-items:center;gap:16px;
+  background:white;
+  border:1px solid #e9e5d9;
+  border-radius:15px;
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+.intro-icon{
+  flex:0 0 60px;
+  width:60px;height:60px;
+  display:grid;place-items:center;
+  background:var(--light);
+  border-radius:15px;
+  font-size:32px;
+}
+.intro-card h3{margin:0 0 4px;color:var(--green);font-size:20px}
+.intro-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+
+.section{margin-top:38px}
+.section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:18px;
+}
+.section-title{
+  margin:0;
+  color:var(--green);
+  font-size:clamp(23px,3vw,30px);
+  font-weight:800;
+}
+.section-sub{color:var(--muted);font-size:14px;margin-top:2px}
+.text-link{color:var(--green);font-weight:700}
+
+.shop-layout{
+  display:grid;
+  grid-template-columns:minmax(0,3fr) minmax(230px,1.15fr);
+  gap:18px;
+}
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+}
+.product{
+  background:white;
+  border:1px solid #e8e6df;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 5px 16px #12310a;
+  transition:.2s;
+}
+.product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.product-image{position:relative;background:#eee}
+.product-image img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+}
+.tag{
+  position:absolute;top:10px;left:10px;
+  padding:3px 10px;
+  background:var(--red);
+  color:white;border-radius:20px;
+  font-size:12px;font-weight:700;
+}
+.product-info{padding:12px}
+.product-info h3{font-size:17px;margin:0 0 4px}
+.price{font-size:20px;font-weight:800;color:var(--red)}
+.product-meta{font-size:12px;color:var(--muted);margin:3px 0 10px}
+.product .btn{width:100%;padding:8px;font-size:14px}
+
+.contact-side{
+  border-radius:16px;
+  padding:25px 18px;
+  text-align:center;
   background:
-  linear-gradient(110deg,rgba(0,65,45,.92),rgba(0,106,78,.68)),
-  url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600") center/cover
+    linear-gradient(160deg,#e4f4d9,#c6e8c6);
+  border:1px solid #b9dcb9;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
 }
-.hero h1{font-size:clamp(36px,6vw,58px);margin:0}
-.hero h1 span{color:#ff5263}
-.hero h2{font-size:23px}
-.hero p{font-size:18px;line-height:1.7}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.container{max-width:1200px;margin:auto;padding:25px 18px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.feature{
-  background:white;border:1px solid #dce9e1;
-  border-radius:14px;padding:20px;
-  box-shadow:0 3px 12px #1231
+.contact-side .big-icon{font-size:45px}
+.contact-side h3{font-size:25px;color:var(--deep);margin:7px 0}
+.contact-side p{line-height:1.6;margin:5px 0 13px}
+.email-pill{
+  background:var(--green);
+  color:white;
+  padding:10px 12px;
+  border-radius:7px;
+  font-size:14px;
+  font-weight:700;
+  overflow-wrap:anywhere;
+  margin-bottom:13px;
 }
-.feature .symbol{font-size:38px}
-.feature h3{color:var(--green)}
-.feature p{line-height:1.7;color:#53645a}
-.title{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:10px;margin:12px 0 18px
-}
-.title h2{color:var(--green);margin:0;font-size:23px}
+
 .categories{
-  display:grid;grid-template-columns:repeat(5,1fr);
-  gap:10px;margin:20px 0
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:12px;
 }
 .category{
-  background:white;border:1px solid #dce8df;
-  padding:14px 5px;text-align:center;
-  border-radius:11px;font-weight:bold;color:var(--green)
+  background:white;
+  border:1px solid #e7e7dc;
+  border-radius:12px;
+  text-align:center;
+  padding:17px 8px;
+  color:var(--green);
+  font-weight:700;
+  box-shadow:0 3px 12px #00000008;
+  transition:.2s;
 }
-.category span{display:block;font-size:28px;margin-bottom:7px}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.product{
-  background:white;border:1px solid #dce8df;
-  border-radius:12px;overflow:hidden
+.category:hover{
+  border-color:var(--green);
+  transform:translateY(-3px);
 }
-.product img{
-  width:100%;height:170px;object-fit:cover;
-  background:#e9f0eb
+.category span{display:block;font-size:31px;margin-bottom:5px}
+
+.market-banner{
+  background:linear-gradient(110deg,#fff0d2,#fff8e9);
+  border:1px solid #efd6a6;
+  border-radius:16px;
+  padding:23px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:20px;
 }
-.info{padding:12px}
-.info h3{margin:4px 0 8px;font-size:16px}
-.price{color:var(--red);font-weight:bold;font-size:19px}
-.small{font-size:13px;color:#64736a;line-height:1.6}
-.details{
-  display:inline-block;margin-top:9px;
-  background:var(--green);color:white;
-  padding:8px 12px;border:0;border-radius:7px;cursor:pointer
+.market-banner h3{color:var(--green);font-size:25px;margin:0 0 5px}
+.market-banner p{margin:0 0 13px;line-height:1.6}
+.banner-emoji{font-size:65px}
+
+.donation-banner{
+  background:linear-gradient(110deg,#e6f5e6,#cde9d0);
+  border:1px solid #b8daba;
+  border-radius:16px;
+  padding:24px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:20px;
 }
+.donation-banner h3{color:var(--green);font-size:25px;margin:0 0 5px}
+.donation-banner p{line-height:1.6;margin:0 0 13px}
+
 .panel{
-  background:white;border:1px solid #dce8df;
-  border-radius:14px;padding:20px;margin:22px 0
+  background:white;
+  border:1px solid #e8e6dd;
+  border-radius:16px;
+  padding:25px;
+  box-shadow:0 4px 17px #00000008;
 }
-.panel p{line-height:1.7}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+}
 .form-grid input,.form-grid select,.form-grid textarea{
-  width:100%;padding:12px;border:1px solid #cbd9d0;
-  border-radius:8px;background:white
+  width:100%;
+  border:1px solid #d8ded7;
+  border-radius:9px;
+  padding:13px 14px;
+  outline:0;
+  background:#fff;
+  color:var(--ink);
 }
-.form-grid textarea{min-height:100px;grid-column:1/-1}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px #006a4e18;
+}
+.form-grid textarea{min-height:110px;resize:vertical}
 .wide{grid-column:1/-1}
 .notice{
-  background:#fff6e7;border-left:4px solid #e9a32b;
-  padding:12px;margin-top:15px;font-size:13px;line-height:1.7
+  margin-top:16px;
+  padding:13px 16px;
+  background:#fff5df;
+  border-left:4px solid var(--gold);
+  color:#65512b;
+  border-radius:5px;
+  line-height:1.65;
+  font-size:14px;
 }
-.contact-card{
-  background:var(--light);padding:20px;
-  border-radius:12px;text-align:center
+.contact-panel{
+  text-align:center;
+  background:linear-gradient(130deg,#e8f4e8,#fffdf7);
 }
-.contact-card a{margin:5px}
-footer{
-  background:var(--dark);color:white;
-  text-align:center;padding:28px 15px;margin-top:25px
+.contact-panel h2{color:var(--green);font-size:30px}
+.contact-email{
+  font-size:clamp(17px,3vw,23px);
+  font-weight:800;color:var(--green);
+  overflow-wrap:anywhere;
+  margin:12px 0 20px;
 }
-footer p{font-size:13px;line-height:1.8;color:#e0eee7}
-@media(max-width:800px){
-  .cards{grid-template-columns:1fr}
-  .products{grid-template-columns:repeat(2,1fr)}
-  .categories{grid-template-columns:repeat(3,1fr)}
+.rules-list{
+  padding-left:22px;
+  line-height:1.9;
+}
+.rules-list li{padding:3px 0}
+.footer{
+  background:
+    linear-gradient(100deg,rgba(0,48,34,.97),rgba(0,83,58,.96)),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200") center/cover;
+  color:white;
+  margin-top:45px;
+  padding:38px 5% 20px;
+}
+.footer-grid{
+  max-width:1200px;margin:auto;
+  display:grid;
+  grid-template-columns:1.3fr 1fr 1fr 1.3fr;
+  gap:25px;
+}
+.footer h3{margin:0 0 13px}
+.footer p,.footer a{color:#e0eee6;font-size:14px;line-height:1.8}
+.footer a{display:block}
+.footer a:hover{color:#ffda54}
+.copyright{
+  text-align:center;
+  border-top:1px solid #ffffff30;
+  margin-top:24px;padding-top:15px;
+  color:#d4e5dc;font-size:13px;
+}
+@media(max-width:950px){
+  .header{flex-wrap:wrap}
   .search{order:3;flex-basis:100%;max-width:none}
+  .intro-grid{grid-template-columns:1fr}
+  .shop-layout{grid-template-columns:1fr}
+  .contact-side{min-height:220px}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .categories{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:480px){
-  .products{gap:9px}
-  .product img{height:125px}
-  .info{padding:9px}
-  .info h3{font-size:14px}
-  .categories{grid-template-columns:repeat(2,1fr)}
+@media(max-width:600px){
+  .topbar{justify-content:center;text-align:center}
+  .top-links{display:none}
+  .header{padding:14px 16px;justify-content:center;gap:12px}
+  .brand{min-width:0;flex:1}
+  .brand-name{font-size:25px}
+  .brand-mark{width:45px;height:45px;font-size:24px}
+  .header-contact{padding:9px 12px;font-size:13px}
+  .search{order:3;flex-basis:100%}
+  .nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:7px 10px}
+  .nav a{white-space:nowrap;padding:9px 13px;font-size:14px}
+  .hero{min-height:360px;padding:45px 15px}
+  .hero p{font-size:17px}
+  .hero-buttons .btn{padding:11px 15px}
+  .container{padding:21px 13px}
+  .intro-card{padding:16px}
+  .section{margin-top:29px}
+  .section-head{align-items:flex-start}
+  .product-grid{gap:10px}
+  .product-image img{height:145px}
+  .product-info{padding:9px}
+  .product-info h3{font-size:15px}
+  .price{font-size:18px}
+  .categories{gap:8px}
+  .category{font-size:13px;padding:12px 5px}
+  .category span{font-size:27px}
+  .market-banner,.donation-banner{padding:17px;gap:8px}
+  .banner-emoji{font-size:43px}
+  .market-banner h3,.donation-banner h3{font-size:20px}
+  .panel{padding:18px 14px}
   .form-grid{grid-template-columns:1fr}
-  .form-grid textarea,.wide{grid-column:auto}
-  nav{justify-content:flex-start}
-  nav a{font-size:13px;padding:8px}
+  .wide{grid-column:auto}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:20px}
+}
+@media(max-width:360px){
+  .brand-name{font-size:22px}
+  .header-contact{font-size:12px}
+  .product-image img{height:120px}
+  .footer-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 
-<div class="top">🇧🇩 সুন্দর সমাজ গড়ি, একসাথে এগিয়ে যাই ❤️</div>
+<div class="topbar">
+  <div>🇧🇩 সুন্দর সমাজ গড়ি, একসাথে এগিয়ে যাই ❤️</div>
+  <div class="top-links">
+    <a href="#rules">♧ নিয়ম</a>
+    <a href="#contact">❔ সাহায্য</a>
+    <a href="#contact">✉ যোগাযোগ</a>
+  </div>
+</div>
 
-<header>
-  <div>
-    <div class="logo">Imran <span>Fashion</span></div>
-    <div class="tagline">SHOP • MARKETPLACE • DONATION</div>
+<header class="header">
+  <div class="brand">
+    <div class="brand-mark">♧</div>
+    <div>
+      <div class="brand-name">Imran <span>Fashion</span></div>
+      <div class="brand-sub">Shop • Marketplace • Donation</div>
+    </div>
   </div>
 
-  <div class="search">
-    <input id="searchInput" placeholder="কী খুঁজছেন? জামা, মোবাইল, ল্যাপটপ...">
-    <button onclick="searchProducts()">🔍</button>
-  </div>
+  <form class="search" onsubmit="searchProducts(event)">
+    <input id="searchInput" placeholder="কী খুঁজছেন? জামা, মোবাইল, ল্যাপটপ..." aria-label="পণ্য খুঁজুন">
+    <button type="submit" aria-label="Search">⌕</button>
+  </form>
 
-  <a href="#contact" class="btn">📧 যোগাযোগ</a>
+  <a class="header-contact" href="#contact">✉ যোগাযোগ</a>
 </header>
 
-<nav>
-  <a href="#home">🏠 হোম</a>
+<nav class="nav">
+  <a class="active" href="#home">⌂ হোম</a>
   <a href="#shop">👕 আমার দোকান</a>
   <a href="#market">🛍️ মার্কেটপ্লেস</a>
   <a href="#donation">❤️ ডোনেশন</a>
-  <a href="#sell">বিক্রি করতে চাই</a>
-  <a href="#contact">যোগাযোগ</a>
-  <a href="#rules">নিয়ম</a>
+  <a href="#sell">📣 বিক্রি করতে চাই</a>
+  <a href="#rules">▤ নিয়ম</a>
+  <a href="#contact">☏ যোগাযোগ</a>
 </nav>
 
 <section class="hero" id="home">
-  <div>
+  <div class="hero-content">
+    <div class="hero-flag">🇧🇩</div>
     <h1>Imran <span>Fashion</span></h1>
     <h2>ফ্যাশনের সাথে মানবতার বন্ধন</h2>
     <p>কিনুন • বিক্রি করুন • বিনামূল্যে দান করুন</p>
-    <div class="actions">
-      <a href="#shop" class="btn">আমার দোকান</a>
-      <a href="#market" class="btn green">মার্কেটপ্লেস</a>
-      <a href="#donation" class="btn">ডোনেশন</a>
+    <div class="hero-buttons">
+      <a href="#shop" class="btn">▣ আমার দোকান</a>
+      <a href="#market" class="btn outline">🛒 মার্কেটপ্লেস</a>
+      <a href="#donation" class="btn">♥ ডোনেশন</a>
     </div>
   </div>
 </section>
 
 <main class="container">
 
-<section class="cards">
-  <article class="feature">
-    <div class="symbol">👕</div>
-    <h3>Imran Fashion Shop</h3>
-    <p>আমাদের নিজস্ব নতুন জামাকাপড় ও ফ্যাশন পণ্য। ছবি, দাম, সাইজ ও বিবরণ দেখে পছন্দ করুন।</p>
-    <a href="#shop" class="btn">দোকান দেখুন</a>
-  </article>
-
-  <article class="feature">
-    <div class="symbol">🛍️</div>
-    <h3>Buy & Sell Marketplace</h3>
-    <p>যে কেউ নিজের নতুন বা ব্যবহৃত পণ্য বিক্রির বিজ্ঞাপন ইমেইলে পাঠাতে পারবেন।</p>
-    <a href="#sell" class="btn">বিজ্ঞাপন পাঠান</a>
-  </article>
-
-  <article class="feature">
-    <div class="symbol">❤️</div>
-    <h3>Free Donation</h3>
-    <p>অসহায় মানুষের জন্য ব্যবহারযোগ্য পোশাক ও প্রয়োজনীয় জিনিস বিনামূল্যে দান করুন।</p>
-    <a href="#donation" class="btn">দান করুন</a>
-  </article>
+<section class="intro-grid">
+  <a href="#shop" class="intro-card">
+    <div class="intro-icon">🛒</div>
+    <div>
+      <h3>আমার দোকান</h3>
+      <p>নতুন ও মানসম্মত পণ্য দেখুন এবং কিনুন।</p>
+    </div>
+  </a>
+  <a href="#market" class="intro-card">
+    <div class="intro-icon">🤝</div>
+    <div>
+      <h3>Buy & Sell Marketplace</h3>
+      <p>নিজের পণ্য বিক্রির জন্য বিজ্ঞাপন পাঠান।</p>
+    </div>
+  </a>
+  <a href="#donation" class="intro-card">
+    <div class="intro-icon">❤️</div>
+    <div>
+      <h3>Free Donation</h3>
+      <p>অসহায় মানুষের পাশে দাঁড়ান, মানবতার হাত বাড়ান।</p>
+    </div>
+  </a>
 </section>
 
-<section id="shop">
-  <div class="title">
-    <h2>👕 Imran Fashion Shop</h2>
-    <span class="small">আমাদের নিজস্ব পণ্য</span>
+<section class="section" id="shop">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title">👕 Imran Fashion Shop</h2>
+      <div class="section-sub">আমাদের নিজস্ব ফ্যাশন কালেকশন</div>
+    </div>
+    <a href="#contact" class="text-link">যোগাযোগ করুন →</a>
   </div>
 
-  <div class="products">
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" alt="টি শার্ট">
-      <div class="info">
-        <h3>ক্লাসিক টি-শার্ট</h3>
-        <div class="price">৳ ৭৯৯</div>
-        <p class="small">নতুন • বিভিন্ন সাইজ</p>
-        <button class="details" onclick="detail('ক্লাসিক টি-শার্ট','৭৯৯','নতুন পণ্য। সাইজ ও রং জানতে ইমেইল করুন।')">বিস্তারিত</button>
-      </div>
-    </article>
+  <div class="shop-layout">
+    <div class="product-grid" id="productGrid">
 
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500" alt="জিন্স">
-      <div class="info">
-        <h3>ডেনিম জিন্স</h3>
-        <div class="price">৳ ১,৪৯৯</div>
-        <p class="small">নতুন • বিভিন্ন সাইজ</p>
-        <button class="details" onclick="detail('ডেনিম জিন্স','১,৪৯৯','নতুন পণ্য। বিস্তারিত জানতে ইমেইল করুন।')">বিস্তারিত</button>
-      </div>
-    </article>
+      <article class="product">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="পোলো টি শার্ট">
+          <span class="tag">নতুন</span>
+        </div>
+        <div class="product-info">
+          <h3>পোলো টি-শার্ট</h3>
+          <div class="price">৳ ৭৯৯</div>
+          <div class="product-meta">নতুন • বিভিন্ন সাইজ</div>
+          <button class="btn green" onclick="productInquiry('পোলো টি-শার্ট','৭৯৯')">বিস্তারিত →</button>
+        </div>
+      </article>
 
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=500" alt="কুর্তি">
-      <div class="info">
-        <h3>লেডিস কুর্তি</h3>
-        <div class="price">৳ ১,২৯৯</div>
-        <p class="small">নতুন • সুন্দর ডিজাইন</p>
-        <button class="details" onclick="detail('লেডিস কুর্তি','১,২৯৯','নতুন পণ্য। বিস্তারিত জানতে ইমেইল করুন।')">বিস্তারিত</button>
-      </div>
-    </article>
+      <article class="product">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600" alt="ডেনিম জিন্স">
+          <span class="tag">জনপ্রিয়</span>
+        </div>
+        <div class="product-info">
+          <h3>ডেনিম জিন্স</h3>
+          <div class="price">৳ ১,৪৯৯</div>
+          <div class="product-meta">নতুন • বিভিন্ন সাইজ</div>
+          <button class="btn green" onclick="productInquiry('ডেনিম জিন্স','১,৪৯৯')">বিস্তারিত →</button>
+        </div>
+      </article>
 
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500" alt="ফ্যাশন পোশাক">
-      <div class="info">
-        <h3>ফ্যাশন কালেকশন</h3>
-        <div class="price">৳ ৯৯৯</div>
-        <p class="small">নতুন • সুন্দর কালেকশন</p>
-        <button class="details" onclick="detail('ফ্যাশন কালেকশন','৯৯৯','নতুন পণ্য। বিস্তারিত জানতে ইমেইল করুন।')">বিস্তারিত</button>
-      </div>
-    </article>
+      <article class="product">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600" alt="পাঞ্জাবি">
+          <span class="tag">নতুন</span>
+        </div>
+        <div class="product-info">
+          <h3>দেশি পাঞ্জাবি</h3>
+          <div class="price">৳ ১,২৯৯</div>
+          <div class="product-meta">দেশীয় ফ্যাশন কালেকশন</div>
+          <button class="btn green" onclick="productInquiry('দেশি পাঞ্জাবি','১,২৯৯')">বিস্তারিত →</button>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600" alt="লেডিস কুর্তি">
+          <span class="tag">নতুন</span>
+        </div>
+        <div class="product-info">
+          <h3>লেডিস কুর্তি</h3>
+          <div class="price">৳ ১,২৯৯</div>
+          <div class="product-meta">সুন্দর ডিজাইন</div>
+          <button class="btn green" onclick="productInquiry('লেডিস কুর্তি','১,২৯৯')">বিস্তারিত →</button>
+        </div>
+      </article>
+
+    </div>
+
+    <aside class="contact-side">
+      <div class="big-icon">✉️</div>
+      <h3>যোগাযোগ করুন</h3>
+      <p>Imran Fashion-এর সাথে যোগাযোগ করতে ইমেইল করুন।</p>
+      <div class="email-pill">imranzfashion@gmail.com</div>
+      <a class="btn" href="mailto:imranzfashion@gmail.com">ইমেইল পাঠান →</a>
+    </aside>
   </div>
 </section>
 
-<section class="panel" id="market">
-  <div class="title">
-    <h2>🛍️ Buy & Sell Marketplace</h2>
-    <a href="#sell" class="btn">বিজ্ঞাপন পাঠান</a>
+<section class="section" id="market">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title">🛍️ Buy & Sell Marketplace</h2>
+      <div class="section-sub">নিজের পণ্য বিক্রি করুন, নতুন কিছু খুঁজে নিন</div>
+    </div>
   </div>
-  <p>এখানে সবাই নিজের নতুন বা ব্যবহৃত পণ্য বিক্রির জন্য প্রস্তাব পাঠাতে পারবেন। যাচাইয়ের পর অনুমোদিত বিজ্ঞাপন ওয়েবসাইটে প্রকাশ করা হবে।</p>
 
   <div class="categories">
-    <div class="category"><span>👕</span>পোশাক</div>
-    <div class="category"><span>📱</span>মোবাইল</div>
-    <div class="category"><span>💻</span>ল্যাপটপ</div>
-    <div class="category"><span>👟</span>জুতা</div>
-    <div class="category"><span>🎒</span>ব্যাগ</div>
-    <div class="category"><span>🎧</span>ইলেকট্রনিকস</div>
-    <div class="category"><span>🛋️</span>ঘরের জিনিস</div>
-    <div class="category"><span>📚</span>বই</div>
-    <div class="category"><span>⌚</span>ঘড়ি</div>
-    <div class="category"><span>📦</span>অন্যান্য</div>
+    <a class="category" href="#sell"><span>👕</span>পোশাক</a>
+    <a class="category" href="#sell"><span>📱</span>মোবাইল</a>
+    <a class="category" href="#sell"><span>💻</span>ল্যাপটপ</a>
+    <a class="category" href="#sell"><span>👟</span>জুতা</a>
+    <a class="category" href="#sell"><span>🎒</span>ব্যাগ</a>
+    <a class="category" href="#sell"><span>🎧</span>ইলেকট্রনিকস</a>
+    <a class="category" href="#sell"><span>🛋️</span>আসবাবপত্র</a>
+    <a class="category" href="#sell"><span>📚</span>বই</a>
+    <a class="category" href="#sell"><span>⌚</span>ঘড়ি</a>
+    <a class="category" href="#sell"><span>🏠</span>ঘরের জিনিস</a>
+    <a class="category" href="#sell"><span>⚽</span>খেলাধুলা</a>
+    <a class="category" href="#sell"><span>📦</span>অন্যান্য</a>
   </div>
 
-  <p class="small">অনুমোদিত বিজ্ঞাপনগুলো এখানে যোগ করা হবে।</p>
+  <div class="market-banner" style="margin-top:20px">
+    <div>
+      <h3>📣 আপনার পণ্য বিক্রির বিজ্ঞাপন দিন</h3>
+      <p>পণ্যের তথ্য ও ছবি পাঠান। যাচাই করে অনুমোদিত বিজ্ঞাপন প্রকাশ করা হবে।</p>
+      <a class="btn green" href="#sell">বিজ্ঞাপন পাঠান →</a>
+    </div>
+    <div class="banner-emoji">🛍️</div>
+  </div>
 </section>
 
-<section class="panel" id="donation">
-  <div class="title">
-    <h2>❤️ Free Donation</h2>
-    <a href="#donate" class="btn">দান করতে চাই</a>
-  </div>
-  <p>আপনার ব্যবহারযোগ্য পরিষ্কার জামাকাপড়, জুতা, ব্যাগ বা প্রয়োজনীয় জিনিস অসহায় মানুষের কাজে লাগতে পারে। এখানে কোনো পণ্যের দাম নেওয়া হবে না।</p>
-
-  <div class="categories">
-    <div class="category"><span>👚</span>জামাকাপড়</div>
-    <div class="category"><span>🧥</span>শীতের পোশাক</div>
-    <div class="category"><span>👞</span>জুতা</div>
-    <div class="category"><span>🎒</span>ব্যাগ</div>
-    <div class="category"><span>📦</span>অন্যান্য</div>
+<section class="section" id="donation">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title">❤️ Free Donation</h2>
+      <div class="section-sub">আপনার ছোট সহযোগিতা কারও মুখে হাসি ফোটাতে পারে</div>
+    </div>
   </div>
 
-  <p class="small">যাচাই করা ডোনেশন পোস্টগুলো এখানে প্রকাশ করা হবে।</p>
+  <div class="donation-banner">
+    <div>
+      <h3>মানবতার জন্য দান করুন</h3>
+      <p>ব্যবহারযোগ্য পরিষ্কার জামাকাপড়, শীতের পোশাক, জুতা ও প্রয়োজনীয় জিনিস দান করতে পারেন।</p>
+      <a href="#donate-form" class="btn green">দান করতে চাই →</a>
+    </div>
+    <div class="banner-emoji">🎁❤️</div>
+  </div>
+
+  <div class="categories" style="margin-top:16px">
+    <a class="category" href="#donate-form"><span>👚</span>জামাকাপড়</a>
+    <a class="category" href="#donate-form"><span>🧥</span>শীতের পোশাক</a>
+    <a class="category" href="#donate-form"><span>👞</span>জুতা</a>
+    <a class="category" href="#donate-form"><span>🎒</span>ব্যাগ</a>
+    <a class="category" href="#donate-form"><span>📚</span>বই</a>
+    <a class="category" href="#donate-form"><span>📦</span>অন্যান্য</a>
+  </div>
 </section>
 
-<section class="panel" id="sell">
-  <h2 style="color:#006a4e">📢 পণ্য বিক্রির বিজ্ঞাপন পাঠান</h2>
-  <p>নিচের ফর্ম পূরণ করে পাঠালে তোমার ইমেইল অ্যাপে বিজ্ঞাপনের খসড়া তৈরি হবে।</p>
+<section class="section panel" id="sell">
+  <h2 class="section-title">📣 পণ্য বিক্রির বিজ্ঞাপন পাঠান</h2>
+  <p>তথ্যগুলো পূরণ করে ইমেইলে পাঠান। যাচাই ও অনুমোদনের পর বিজ্ঞাপন প্রকাশ করা হবে।</p>
 
-  <form class="form-grid" onsubmit="sendEmail(event,'market')">
-    <input id="sellName" placeholder="আপনার নাম" required>
-    <input id="sellTitle" placeholder="পণ্যের নাম" required>
-    <input id="sellPrice" placeholder="দাম (টাকা)" required>
-    <select id="sellCategory" required>
-      <option value="">ক্যাটাগরি নির্বাচন</option>
+  <form class="form-grid" onsubmit="sendListing(event)">
+    <input id="sellerName" placeholder="আপনার নাম" required>
+    <input id="itemName" placeholder="পণ্যের নাম" required>
+    <input id="itemPrice" placeholder="দাম (টাকা)" required>
+    <select id="itemCategory" required>
+      <option value="">ক্যাটাগরি নির্বাচন করুন</option>
       <option>পোশাক</option><option>মোবাইল</option>
       <option>ল্যাপটপ</option><option>জুতা</option>
       <option>ব্যাগ</option><option>ইলেকট্রনিকস</option>
-      <option>ঘরের জিনিস</option><option>অন্যান্য</option>
+      <option>আসবাবপত্র</option><option>অন্যান্য</option>
     </select>
-    <select id="sellCondition">
-      <option>নতুন</option><option>ব্যবহৃত</option>
+    <select id="itemCondition">
+      <option>নতুন</option>
+      <option>ব্যবহৃত</option>
     </select>
-    <input id="sellContact" placeholder="যোগাযোগের তথ্য (ঐচ্ছিক)">
-    <textarea id="sellDescription" placeholder="পণ্যের বিস্তারিত বিবরণ" required></textarea>
-    <button class="btn wide" type="submit">📧 বিজ্ঞাপন ইমেইলে পাঠান</button>
+    <input id="sellerContact" placeholder="যোগাযোগের তথ্য (ঐচ্ছিক)">
+    <input class="wide" id="itemPhoto" type="url" placeholder="পণ্যের ছবির লিংক (ঐচ্ছিক)">
+    <textarea class="wide" id="itemDescription" placeholder="পণ্যের বিস্তারিত বিবরণ" required></textarea>
+    <button class="btn wide" type="submit">✉ বিজ্ঞাপন ইমেইলে পাঠান</button>
   </form>
-  <div class="notice">বিজ্ঞাপন পাঠানো মানেই প্রকাশ নয়। যাচাই ও অনুমোদনের পর বিজ্ঞাপন প্রকাশ করা হবে।</div>
+
+  <div class="notice">বিজ্ঞাপন পাঠানো মানেই প্রকাশ নয়। নকল, চোরাই, নিষিদ্ধ বা বেআইনি পণ্যের বিজ্ঞাপন গ্রহণ করা হবে না।</div>
 </section>
 
-<section class="panel" id="donate">
-  <h2 style="color:#006a4e">💚 ডোনেশন দিতে চাই</h2>
-  <p>আপনি কী দান করতে চান, তার তথ্য পাঠান।</p>
+<section class="section panel" id="donate-form">
+  <h2 class="section-title">💚 ডোনেশন দিতে চাই</h2>
+  <p>আপনি কী দান করতে চান, তার বিবরণ পাঠান।</p>
 
-  <form class="form-grid" onsubmit="sendEmail(event,'donation')">
+  <form class="form-grid" onsubmit="sendDonation(event)">
     <input id="donorName" placeholder="আপনার নাম" required>
     <input id="donorItem" placeholder="কী দান করবেন?" required>
     <select id="donorCategory">
@@ -353,101 +732,137 @@ footer p{font-size:13px;line-height:1.8;color:#e0eee7}
       <option>শীতের পোশাক</option>
       <option>জুতা</option>
       <option>ব্যাগ</option>
+      <option>বই</option>
       <option>অন্যান্য</option>
     </select>
     <input id="donorQuantity" placeholder="পরিমাণ / কয়টি" required>
     <input id="donorCondition" placeholder="জিনিসের অবস্থা" required>
-    <textarea id="donorDescription" placeholder="ডোনেশনের বিস্তারিত বিবরণ" required></textarea>
-    <button class="btn wide" type="submit">📧 ডোনেশন ইমেইলে পাঠান</button>
+    <input id="donorPhoto" type="url" placeholder="ছবির লিংক (ঐচ্ছিক)">
+    <textarea class="wide" id="donorDescription" placeholder="ডোনেশনের বিস্তারিত বিবরণ" required></textarea>
+    <button class="btn green wide" type="submit">❤️ ডোনেশন ইমেইলে পাঠান</button>
   </form>
-  <div class="notice">ডোনেশন সম্পূর্ণ বিনামূল্যে। দান করা জিনিস বিক্রি করা যাবে না।</div>
+  <div class="notice">ডোনেশনের জিনিস সম্পূর্ণ বিনামূল্যে দিতে হবে। ব্যবহারযোগ্য ও পরিষ্কার জিনিসের প্রস্তাব পাঠান।</div>
 </section>
 
-<section class="panel" id="contact">
-  <div class="contact-card">
-    <h2 style="color:#006a4e">📧 যোগাযোগ করুন</h2>
-    <p>Imran Fashion-এর সঙ্গে যোগাযোগ করতে ইমেইল করুন।</p>
-    <h3>imranzfashion@gmail.com</h3>
-    <a class="btn" href="mailto:imranzfashion@gmail.com">ইমেইল পাঠান</a>
-  </div>
+<section class="section panel contact-panel" id="contact">
+  <div style="font-size:42px">📧</div>
+  <h2>আমাদের সাথে যোগাযোগ করুন</h2>
+  <p>পণ্য, বিজ্ঞাপন, ডোনেশন অথবা যেকোনো বিষয়ে আমাদের ইমেইল করুন।</p>
+  <div class="contact-email">imranzfashion@gmail.com</div>
+  <a class="btn" href="mailto:imranzfashion@gmail.com">✉ ইমেইল পাঠান</a>
 </section>
 
-<section class="panel" id="rules">
-  <h2 style="color:#006a4e">🛡️ নিয়ম ও নিরাপত্তা</h2>
-  <p>১. পণ্যের সঠিক ছবি, দাম ও বিবরণ দিতে হবে।</p>
-  <p>২. চোরাই, নকল, নিষিদ্ধ বা বেআইনি পণ্য পোস্ট করা যাবে না।</p>
-  <p>৩. অন্যের ছবি বা ব্যক্তিগত তথ্য অনুমতি ছাড়া ব্যবহার করা যাবে না।</p>
-  <p>৪. ডোনেশনের জিনিস বিনামূল্যে দিতে হবে।</p>
-  <p>৫. সন্দেহজনক বিজ্ঞাপন যাচাই ছাড়া প্রকাশ করা হবে না।</p>
-  <p>৬. ব্যক্তিগত তথ্য প্রকাশের আগে সংশ্লিষ্ট ব্যক্তির সম্মতি নিতে হবে।</p>
+<section class="section panel" id="rules">
+  <h2 class="section-title">🛡️ নিয়ম ও নিরাপত্তা</h2>
+  <ol class="rules-list">
+    <li>পণ্যের সঠিক ছবি, দাম ও বিবরণ দিতে হবে।</li>
+    <li>চোরাই, নকল, নিষিদ্ধ বা বেআইনি পণ্য পোস্ট করা যাবে না।</li>
+    <li>অন্যের ছবি বা ব্যক্তিগত তথ্য অনুমতি ছাড়া ব্যবহার করা যাবে না।</li>
+    <li>ডোনেশনের জিনিস বিনামূল্যে দিতে হবে; বিক্রি করা যাবে না।</li>
+    <li>প্রতারণা, হয়রানি বা সন্দেহজনক বিজ্ঞাপন রিপোর্ট করতে হবে।</li>
+    <li>লেনদেনের আগে পণ্য ও বিক্রেতার তথ্য যাচাই করুন।</li>
+    <li>ব্যক্তিগত তথ্য প্রকাশের আগে সংশ্লিষ্ট ব্যক্তির সম্মতি নিতে হবে।</li>
+  </ol>
   <div class="notice">
-    ওয়েবসাইটের বিজ্ঞাপন ও ডোনেশন পোস্ট হাতে যাচাই করে প্রকাশ করা হবে।
-    এই প্রাথমিক ওয়েবসাইটে কোনো ইউজার অ্যাকাউন্ট বা ডেটাবেজ নেই।
+    এটি প্রাথমিক প্রদর্শনী ওয়েবসাইট। বিজ্ঞাপন, ডোনেশন ও যোগাযোগের প্রস্তাব ইমেইলে আসবে। যাচাই ছাড়া কোনো বিজ্ঞাপন প্রকাশ করা হবে না। এই ওয়েবসাইট নিজে কোনো অর্ডার, পেমেন্ট বা ব্যক্তিগত তথ্য সংরক্ষণ করে না।
   </div>
 </section>
 
 </main>
 
-<footer>
-  <h2>Imran Fashion 🇧🇩</h2>
-  <p>Shop • Marketplace • Donation</p>
-  <p>ফ্যাশনের সাথে মানবতার বন্ধন।</p>
-  <p>যোগাযোগ: imranzfashion@gmail.com</p>
-  <p>© 2026 Imran Fashion. All rights reserved.</p>
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <h2>Imran Fashion 🇧🇩</h2>
+      <p>Shop • Marketplace • Donation</p>
+      <p>ফ্যাশনের সাথে মানবতার বন্ধন।</p>
+    </div>
+    <div>
+      <h3>দ্রুত লিংক</h3>
+      <a href="#shop">আমার দোকান</a>
+      <a href="#market">মার্কেটপ্লেস</a>
+      <a href="#donation">ডোনেশন</a>
+      <a href="#rules">নিয়ম</a>
+    </div>
+    <div>
+      <h3>আমাদের সম্পর্কে</h3>
+      <a href="#home">হোম</a>
+      <a href="#contact">যোগাযোগ</a>
+      <a href="#rules">নিরাপত্তা</a>
+    </div>
+    <div>
+      <h3>যোগাযোগ</h3>
+      <p>✉ imranzfashion@gmail.com</p>
+      <a href="mailto:imranzfashion@gmail.com">ইমেইল করুন →</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Imran Fashion. All rights reserved.</div>
 </footer>
 
 <script>
-const EMAIL = "imranzfashion@gmail.com";
+const EMAIL="imranzfashion@gmail.com";
 
-function detail(name,price,description){
-  const subject = encodeURIComponent("পণ্য সম্পর্কে জানতে চাই: "+name);
-  const body = encodeURIComponent(
-    "পণ্যের নাম: "+name+"\nদাম: ৳ "+price+
-    "\n\nআমার এই পণ্যটি সম্পর্কে আরও তথ্য প্রয়োজন।"
-  );
-  if(confirm(name+"\nদাম: ৳ "+price+"\n"+description+
-  "\n\nইমেইল করে জানতে চান?")){
-    window.location.href="mailto:"+EMAIL+"?subject="+subject+"&body="+body;
-  }
+function productInquiry(name,price){
+  const subject="পণ্য সম্পর্কে জানতে চাই: "+name;
+  const body=
+    "পণ্যের নাম: "+name+
+    "\nদাম: ৳ "+price+
+    "\n\nএই পণ্যটি সম্পর্কে আরও তথ্য জানতে চাই।";
+  window.location.href=
+    "mailto:"+EMAIL+
+    "?subject="+encodeURIComponent(subject)+
+    "&body="+encodeURIComponent(body);
 }
 
-function searchProducts(){
-  const q=document.getElementById("searchInput").value.toLowerCase().trim();
-  document.querySelectorAll("#shop .product").forEach(item=>{
-    item.style.display=item.innerText.toLowerCase().includes(q)?"":"none";
-  });
-}
-
-function sendEmail(event,type){
+function searchProducts(event){
   event.preventDefault();
-  let subject="";
-  let body="";
-
-  if(type==="market"){
-    subject="Buy & Sell Marketplace - নতুন বিজ্ঞাপন";
-    body=
-      "বিক্রেতার নাম: "+document.getElementById("sellName").value+
-      "\nপণ্যের নাম: "+document.getElementById("sellTitle").value+
-      "\nদাম: "+document.getElementById("sellPrice").value+
-      "\nক্যাটাগরি: "+document.getElementById("sellCategory").value+
-      "\nঅবস্থা: "+document.getElementById("sellCondition").value+
-      "\nযোগাযোগ: "+document.getElementById("sellContact").value+
-      "\nবিবরণ: "+document.getElementById("sellDescription").value+
-      "\n\nঅনুগ্রহ করে বিজ্ঞাপনটি যাচাই করুন।";
-  }else{
-    subject="Free Donation - ডোনেশন প্রস্তাব";
-    body=
-      "দাতার নাম: "+document.getElementById("donorName").value+
-      "\nকী দান করবেন: "+document.getElementById("donorItem").value+
-      "\nক্যাটাগরি: "+document.getElementById("donorCategory").value+
-      "\nপরিমাণ: "+document.getElementById("donorQuantity").value+
-      "\nঅবস্থা: "+document.getElementById("donorCondition").value+
-      "\nবিবরণ: "+document.getElementById("donorDescription").value+
-      "\n\nঅনুগ্রহ করে ডোনেশন প্রস্তাবটি যাচাই করুন।";
+  const q=document.getElementById("searchInput").value.trim().toLowerCase();
+  const products=document.querySelectorAll("#productGrid .product");
+  let count=0;
+  products.forEach(p=>{
+    const match=p.innerText.toLowerCase().includes(q);
+    p.style.display=match?"":"none";
+    if(match)count++;
+  });
+  if(!q){
+    products.forEach(p=>p.style.display="");
+  }else if(count===0){
+    alert("এই দোকানে মিলে এমন পণ্য পাওয়া যায়নি।");
   }
+}
+
+function sendListing(event){
+  event.preventDefault();
+  const body=
+    "বিক্রেতার নাম: "+sellerName.value+
+    "\nপণ্যের নাম: "+itemName.value+
+    "\nদাম: "+itemPrice.value+
+    "\nক্যাটাগরি: "+itemCategory.value+
+    "\nঅবস্থা: "+itemCondition.value+
+    "\nযোগাযোগ: "+sellerContact.value+
+    "\nছবির লিংক: "+itemPhoto.value+
+    "\nবিবরণ: "+itemDescription.value+
+    "\n\nঅনুগ্রহ করে বিজ্ঞাপনটি যাচাই করুন।";
 
   window.location.href="mailto:"+EMAIL+
-    "?subject="+encodeURIComponent(subject)+
+    "?subject="+encodeURIComponent("Marketplace বিজ্ঞাপন জমা")+
+    "&body="+encodeURIComponent(body);
+}
+
+function sendDonation(event){
+  event.preventDefault();
+  const body=
+    "দাতার নাম: "+donorName.value+
+    "\nকী দান করবেন: "+donorItem.value+
+    "\nক্যাটাগরি: "+donorCategory.value+
+    "\nপরিমাণ: "+donorQuantity.value+
+    "\nজিনিসের অবস্থা: "+donorCondition.value+
+    "\nছবির লিংক: "+donorPhoto.value+
+    "\nবিবরণ: "+donorDescription.value+
+    "\n\nঅনুগ্রহ করে ডোনেশন প্রস্তাবটি যাচাই করুন।";
+
+  window.location.href="mailto:"+EMAIL+
+    "?subject="+encodeURIComponent("Free Donation প্রস্তাব")+
     "&body="+encodeURIComponent(body);
 }
 </script>
