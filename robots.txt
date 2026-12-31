@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://imrantechbd.github.io/imran-fashion/sitemap.xml
