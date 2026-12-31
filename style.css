@@ -1,0 +1,260 @@
+
+/* IMRAN FASHION - BANGLADESHI DESIGN */
+
+:root {
+  --bd-green: #006a4e;
+  --bd-dark: #00402f;
+  --bd-red: #e51b35;
+  --bd-gold: #d8ad50;
+  --bd-cream: #fffaf0;
+}
+
+/* General design */
+body {
+  background: var(--bd-cream);
+  color: #183b2d;
+  font-family: "Hind Siliguri", sans-serif;
+  line-height: 1.7;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+a {
+  transition: all 0.3s ease;
+}
+
+/* Header */
+.header {
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(0, 60, 40, 0.08);
+  border-bottom: 3px solid var(--bd-gold);
+}
+
+.brand-name {
+  letter-spacing: -1px;
+}
+
+.brand-mark {
+  box-shadow: 0 4px 12px #006a4e22;
+}
+
+/* Navigation */
+.nav {
+  background: linear-gradient(90deg, #00402f, #007451);
+  box-shadow: 0 5px 15px #003c2c25;
+}
+
+.nav a {
+  transition: 0.25s ease;
+}
+
+.nav a:hover {
+  background: var(--bd-red);
+  transform: translateY(-2px);
+}
+
+/* Hero banner */
+.hero {
+  min-height: 440px;
+  background-blend-mode: normal;
+  position: relative;
+}
+
+.hero-content {
+  animation: heroAppear 0.9s ease both;
+}
+
+.hero h1 {
+  text-shadow: 0 4px 15px #0005;
+}
+
+.hero h2 {
+  text-shadow: 0 2px 8px #0005;
+}
+
+@keyframes heroAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Buttons */
+.btn {
+  border-radius: 30px;
+  box-shadow: 0 5px 13px #e51b3525;
+}
+
+.btn:hover {
+  box-shadow: 0 8px 18px #0002;
+}
+
+.btn.green {
+  background: var(--bd-green);
+}
+
+/* Cards */
+.intro-card,
+.product,
+.category,
+.panel {
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 60, 40, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.intro-card:hover,
+.product:hover,
+.category:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 13px 30px rgba(0, 60, 40, 0.13);
+}
+
+/* Product images */
+.product-image {
+  overflow: hidden;
+}
+
+.product-image img {
+  transition: transform 0.4s ease;
+}
+
+.product:hover .product-image img {
+  transform: scale(1.06);
+}
+
+.price {
+  color: var(--bd-red);
+  font-weight: 800;
+}
+
+/* Section headings */
+.section-title {
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 55px;
+  height: 3px;
+  background: var(--bd-red);
+  border-radius: 5px;
+  margin-top: 5px;
+}
+
+/* Marketplace */
+.market-banner {
+  border-left: 5px solid var(--bd-red);
+  box-shadow: 0 8px 20px #0000000a;
+}
+
+.category {
+  background: linear-gradient(145deg, #fff, #f0f8ef);
+}
+
+.category span {
+  transition: transform 0.3s ease;
+}
+
+.category:hover span {
+  transform: scale(1.15);
+}
+
+/* Donation */
+.donation-banner {
+  border-left: 5px solid var(--bd-green);
+  box-shadow: 0 8px 20px #006a4e12;
+}
+
+.donation-banner h3 {
+  color: var(--bd-green);
+}
+
+/* Forms */
+.panel input,
+.panel select,
+.panel textarea {
+  border-radius: 12px;
+  border: 1px solid #d5e0d6;
+  transition: 0.25s ease;
+}
+
+.panel input:focus,
+.panel select:focus,
+.panel textarea:focus {
+  border-color: var(--bd-green);
+  box-shadow: 0 0 0 4px #006a4e18;
+}
+
+/* Footer */
+.footer {
+  border-top: 5px solid var(--bd-red);
+  background-color: var(--bd-dark);
+}
+
+.footer h2 {
+  color: #fff;
+}
+
+.footer h3 {
+  color: #f2d28a;
+}
+
+.footer a:hover {
+  color: #ffcf45;
+  padding-left: 5px;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .hero {
+    min-height: 370px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .hero h2 {
+    font-size: 23px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-image img {
+    height: 155px;
+  }
+
+  .intro-card {
+    border-radius: 14px;
+  }
+
+  .section-title {
+    font-size: 23px;
+  }
+
+  .footer {
+    text-align: center;
+  }
+}
+
+@media (min-width: 1000px) {
+  .container {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .product-image img {
+    height: 220px;
+  }
+}
