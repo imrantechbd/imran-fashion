@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imran Fashion | Shop • Marketplace • Donation</title>
+<style>
+:root {
+  --green:#006a4e;
+  --dark:#004b38;
+  --red:#f42a41;
+  --light:#f3f8f5;
+  --text:#182820;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
+  color:var(--text);
+  background:#f7faf8;
+}
+a {text-decoration:none;color:inherit}
+button,input,select,textarea {font:inherit}
+.top {
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:9px;
+  font-size:14px;
+}
+header {
+  background:white;
+  padding:14px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo {font-size:27px;font-weight:900;color:var(--green)}
+.logo span {color:var(--red)}
+.tagline {font-size:12px;letter-spacing:1px;color:#555}
+.search {display:flex;flex:1;max-width:480px}
+.search input {
+  width:100%;padding:13px;border:1px solid #ccd9d1;
+  border-radius:9px 0 0 9px;outline:none;
+}
+.search button {
+  background:var(--green);color:white;border:0;
+  padding:0 18px;border-radius:0 9px 9px 0;cursor:pointer;
+}
+.btn {
+  border:0;border-radius:9px;padding:12px 18px;
+  background:var(--red);color:white;font-weight:bold;cursor:pointer;
+}
+nav {
+  background:var(--green);color:white;
+  display:flex;justify-content:center;gap:8px;
+  flex-wrap:wrap;padding:10px;
+}
+nav a {padding:10px 13px;border-radius:7px;font-weight:bold}
+nav a:hover {background:var(--red)}
+.hero {
+  min-height:290px;
+  background:linear-gradient(110deg,rgba(0,65,45,.94),rgba(0,106,78,.77)),
+  url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600") center/cover;
+  color:white;display:flex;align-items:center;
+  justify-content:center;text-align:center;padding:35px 15px;
+}
+.hero h1 {font-size:clamp(32px,6vw,55px);margin:0 0 12px}
+.hero h1 span {color:#ff4658}
+.hero p {font-size:18px;line-height:1.7}
+.hero-actions {display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.green-btn {background:var(--green);border:2px solid white}
+.container {max-width:1200px;margin:auto;padding:25px 18px}
+.section-title {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin:12px 0 18px;
+}
+.section-title h2 {color:var(--green);font-size:24px;margin:0}
+.cards {display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature {
+  background:white;border:1px solid #dce9e1;
+  border-radius:14px;overflow:hidden;padding:20px;
+  box-shadow:0 3px 12px #1232;
+}
+.feature h3 {color:var(--green);margin:8px 0}
+.feature p {line-height:1.6;color:#526158}
+.feature .symbol {font-size:36px}
+.categories {
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:10px;margin:20px 0;
+}
+.category {
+  background:white;border:1px solid #e0e9e3;
+  border-radius:12px;padding:15px 5px;text-align:center;
+  font-weight:bold;color:var(--green);
+}
+.category span {display:block;font-size:27px;margin-bottom:7px}
+.product-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.product {
+  background:white;border:1px solid #dce8df;
+  border-radius:12px;overflow:hidden;
+}
+.product img {width:100%;height:175px;object-fit:cover;background:#e9f0eb}
+.product-info {padding:12px}
+.product-info h3 {font-size:16px;margin:4px 0 8px}
+.price {color:var(--red);font-size:19px;font-weight:bold}
+.small {font-size:13px;color:#65736a;line-height:1.6}
+.details {
+  background:var(--green);color:white;border:0;
+  padding:9px 12px;border-radius:7px;cursor:pointer;margin-top:10px;
+}
+.panel {
+  background:white;border:1px solid #dce8df;
+  border-radius:14px;padding:20px;margin:22px 0;
+}
+.panel p {line-height:1.7}
+.form-grid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid input,.form-grid select,.form-grid textarea {
+  width:100%;padding:12px;border:1px solid #cbd9d0;
+  border-radius:8px;background:white;
+}
+.form-grid textarea {min-height:90px;grid-column:1/-1}
+.form-grid .wide {grid-column:1/-1}
+.notice {
+  background:#fff6e7;border-left:4px solid #e9a32b;
+  padding:12px;margin-top:15px;font-size:13px;line-height:1.6;
+}
+footer {background:var(--dark);color:white;text-align:center;padding:28px 15px;margin-top:30px}
+footer p {font-size:13px;line-height:1.8;color:#e0eee7}
+.empty {color:#66766b;padding:12px}
+@media(max-width:800px) {
+  .cards {grid-template-columns:1fr}
+  .product-grid {grid-template-columns:repeat(2,1fr)}
+  .categories {grid-template-columns:repeat(3,1fr)}
+  header {justify-content:center}
+  .search {order:3;max-width:none;flex-basis:100%}
+}
+@media(max-width:480px) {
+  .product-grid {grid-template-columns:1fr 1fr;gap:9px}
+  .product img {height:125px}
+  .product-info {padding:9px}
+  .product-info h3 {font-size:14px}
+  .categories {grid-template-columns:repeat(2,1fr)}
+  .form-grid {grid-template-columns:1fr}
+  .form-grid textarea,.form-grid .wide {grid-column:auto}
+  nav {justify-content:flex-start}
+  nav a {font-size:13px;padding:8px}
+}
+</style>
+</head>
+<body>
+
+<div class="top">🇧🇩 সুন্দর সমাজ গড়ি, একসাথে এগিয়ে যাই ❤️</div>
+
+<header>
+  <div>
+    <div class="logo">Imran <span>Fashion</span></div>
+    <div class="tagline">SHOP • MARKETPLACE • DONATION</div>
+  </div>
+  <div class="search">
+    <input id="searchInput" placeholder="কী খুঁজছেন? জামা, মোবাইল, ল্যাপটপ...">
+    <button onclick="searchItems()">🔍</button>
+  </div>
+  <a href="#post" class="btn">＋ বিজ্ঞাপন দিন</a>
+</header>
+
+<nav>
+  <a href="#home">🏠 হোম</a>
+  <a href="#shop">👕 আমার দোকান</a>
+  <a href="#market">🛍️ মার্কেটপ্লেস</a>
+  <a href="#donation">❤️ ডোনেশন</a>
+  <a href="#post">＋ পোস্ট করুন</a>
+  <a href="#rules">নিয়ম ও নিরাপত্তা</a>
+</nav>
+
+<section class="hero" id="home">
+  <div>
+    <h1>Imran <span>Fashion</span></h1>
+    <h2>ফ্যাশনের সাথে মানবতার বন্ধন</h2>
+    <p>কিনুন • বিক্রি করুন • বিনামূল্যে দান করুন</p>
+    <div class="hero-actions">
+      <a class="btn" href="#shop">আমার দোকান দেখুন</a>
+      <a class="btn green-btn" href="#market">মার্কেটপ্লেস দেখুন</a>
+      <a class="btn" href="#donation">দান করুন</a>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+<section class="cards">
+  <article class="feature">
+    <div class="symbol">👕</div>
+    <h3>Imran Fashion Shop</h3>
+    <p>আমাদের নিজস্ব নতুন জামাকাপড় ও ফ্যাশন পণ্য। ছবি, দাম ও বিস্তারিত দেখে পছন্দের পণ্য বেছে নিন।</p>
+    <a class="btn" href="#shop">দোকানে প্রবেশ করুন</a>
+  </article>
+  <article class="feature">
+    <div class="symbol">🛍️</div>
+    <h3>Buy & Sell Marketplace</h3>
+    <p>যে কেউ নিজের নতুন বা ব্যবহৃত পণ্য বিক্রির বিজ্ঞাপন দিতে পারবেন।</p>
+    <a class="btn" href="#market">মার্কেটপ্লেস দেখুন</a>
+  </article>
+  <article class="feature">
+    <div class="symbol">❤️</div>
+    <h3>Free Donation</h3>
+    <p>অসহায় মানুষের জন্য ব্যবহারযোগ্য কাপড় ও প্রয়োজনীয় জিনিস বিনামূল্যে দান করুন।</p>
+    <a class="btn" href="#donation">ডোনেশন দেখুন</a>
+  </article>
+</section>
+
+<section id="shop">
+  <div class="section-title">
+    <h2>👕 Imran Fashion Shop</h2>
+    <span class="small">আমাদের নিজস্ব পণ্য</span>
+  </div>
+  <div class="product-grid" id="shopProducts">
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" alt="টি শার্ট">
+      <div class="product-info"><h3>ক্লাসিক টি-শার্ট</h3><div class="price">৳ ৭৯৯</div><p class="small">নতুন • বিভিন্ন সাইজ</p><button class="details" onclick="showDetail('ক্লাসিক টি-শার্ট','৳ ৭৯৯','নতুন পণ্য। সাইজ ও রং জানতে আমাদের সাথে যোগাযোগ করুন।')">বিস্তারিত</button></div>
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500" alt="জিন্স">
+      <div class="product-info"><h3>ডেনিম জিন্স</h3><div class="price">৳ ১,৪৯৯</div><p class="small">নতুন • বিভিন্ন সাইজ</p><button class="details" onclick="showDetail('ডেনিম জিন্স','৳ ১,৪৯৯','নতুন পণ্য। সাইজ ও রং জানতে যোগাযোগ করুন।')">বিস্তারিত</button></div>
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=500" alt="কুর্তি">
+      <div class="product-info"><h3>লেডিস কুর্তি</h3><div class="price">৳ ১,২৯৯</div><p class="small">নতুন • সুন্দর ডিজাইন</p><button class="details" onclick="showDetail('লেডিস কুর্তি','৳ ১,২৯৯','নতুন পণ্য। সাইজ ও রং জানতে যোগাযোগ করুন।')">বিস্তারিত</button></div>
+    </article>
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500" alt="ফ্যাশন পোশাক">
+      <div class="product-info"><h3>ফ্যাশন কালেকশন</h3><div class="price">৳ ৯৯৯</div><p class="small">নতুন • সীমিত স্টক</p><button class="details" onclick="showDetail('ফ্যাশন কালেকশন','৳ ৯৯৯','নতুন পণ্য। বিস্তারিত জানতে যোগাযোগ করুন।')">বিস্তারিত</button></div>
+    </article>
+  </div>
+</section>
+
+<section id="market" class="panel">
+  <div class="section-title">
+    <h2>🛍️ Buy & Sell Marketplace</h2>
+    <a href="#post" class="btn">বিক্রির বিজ্ঞাপন দিন</a>
+  </div>
+  <p>এখানে সবাই নিজের পণ্য বিক্রির বিজ্ঞাপন দিতে পারবেন। নতুন ও ব্যবহৃত পণ্য—দুটিই দেওয়া যাবে।</p>
+  <div class="categories">
+    <div class="category"><span>👕</span>পোশাক</div>
+    <div class="category"><span>📱</span>মোবাইল</div>
+    <div class="category"><span>💻</span>ল্যাপটপ</div>
+    <div class="category"><span>👟</span>জুতা</div>
+    <div class="category"><span>🎒</span>ব্যাগ</div>
+    <div class="category"><span>🎧</span>ইলেকট্রনিকস</div>
+    <div class="category"><span>🛋️</span>ঘরের জিনিস</div>
+    <div class="category"><span>📚</span>বই</div>
+    <div class="category"><span>⌚</span>ঘড়ি</div>
+    <div class="category"><span>📦</span>অন্যান্য</div>
+  </div>
+  <div class="product-grid" id="marketProducts">
+    <p class="empty">এখনো কোনো বিজ্ঞাপন যোগ করা হয়নি।</p>
+  </div>
+</section>
+
+<section id="donation" class="panel">
+  <div class="section-title">
+    <h2>❤️ Free Donation — বিনামূল্যে দান</h2>
+    <a href="#donateForm" class="btn">দান করতে চাই</a>
+  </div>
+  <p>আপনার ব্যবহারযোগ্য পরিষ্কার কাপড়, জুতা, ব্যাগ বা প্রয়োজনীয় জিনিস এমন মানুষের কাজে লাগতে পারে, যাঁদের এগুলো প্রয়োজন। এখানে কোনো পণ্যের দাম নেওয়া হবে না।</p>
+  <div class="categories">
+    <div class="category"><span>👚</span>জামাকাপড়</div>
+    <div class="category"><span>👞</span>জুতা</div>
+    <div class="category"><span>🧥</span>শীতের পোশাক</div>
+    <div class="category"><span>🎒</span>ব্যাগ</div>
+    <div class="category"><span>🧸</span>অন্যান্য</div>
+  </div>
+  <div class="product-grid" id="donationProducts">
+    <p class="empty">এখনো কোনো ডোনেশন পোস্ট করা হয়নি।</p>
+  </div>
+  <div class="notice">ডোনেশনের জন্য পরিষ্কার, ব্যবহারযোগ্য ও নিরাপদ জিনিস দিন। দান করা জিনিস বিক্রি করা যাবে না।</div>
+</section>
+
+<section class="panel" id="post">
+  <div class="section-title"><h2>📢 নতুন বিজ্ঞাপন দিন</h2></div>
+  <p>নিজের পণ্য বিক্রির জন্য নিচের ফর্ম পূরণ করুন।</p>
+  <form id="marketForm" class="form-grid">
+    <input name="title" placeholder="পণ্যের নাম" required>
+    <input name="price" placeholder="দাম (টাকা)" required>
+    <select name="category" required>
+      <option value="">ক্যাটাগরি নির্বাচন করুন</option>
+      <option>পোশাক</option><option>মোবাইল</option><option>ল্যাপটপ</option>
+      <option>জুতা</option><option>ব্যাগ</option><option>ইলেকট্রনিকস</option>
+      <option>ঘরের জিনিস</option><option>অন্যান্য</option>
+    </select>
+    <select name="condition">
+      <option>নতুন</option><option>ব্যবহৃত</option>
+    </select>
+    <input name="contact" placeholder="যোগাযোগের নম্বর" required>
+    <input name="image" placeholder="পণ্যের ছবির লিংক (ঐচ্ছিক)">
+    <textarea name="description" placeholder="পণ্যের বিস্তারিত বিবরণ" required></textarea>
+    <button class="btn wide" type="submit">বিজ্ঞাপন যোগ করুন</button>
+  </form>
+  <div class="notice">সঠিক তথ্য দিন। নকল, চোরাই, নিষিদ্ধ বা বেআইনি পণ্যের বিজ্ঞাপন দেওয়া যাবে না।</div>
+</section>
+
+<section class="panel" id="donateForm">
+  <div class="section-title"><h2>💚 ডোনেশন দিতে চাই</h2></div>
+  <p>আপনি কী দান করতে চান, তার তথ্য দিন।</p>
+  <form id="donationForm" class="form-grid">
+    <input name="title" placeholder="কী দান করবেন? যেমন: শিশুদের জামা" required>
+    <select name="category">
+      <option>জামাকাপড়</option><option>শীতের পোশাক</option>
+      <option>জুতা</option><option>ব্যাগ</option><option>অন্যান্য</option>
+    </select>
+    <input name="quantity" placeholder="পরিমাণ / কয়টি" required>
+    <input name="condition" placeholder="অবস্থা (যেমন: ভালো ও পরিষ্কার)" required>
+    <input name="contact" placeholder="যোগাযোগের নম্বর" required>
+    <textarea name="description" placeholder="জিনিসটির বিস্তারিত বিবরণ" required></textarea>
+    <button class="btn wide" type="submit">ডোনেশন পোস্ট করুন</button>
+  </form>
+  <div class="notice">ডোনেশন সম্পূর্ণ বিনামূল্যে। দাতার পরিচয় ও যোগাযোগের তথ্য প্রকাশের আগে সম্মতি নেওয়া প্রয়োজন।</div>
+</section>
+
+<section class="panel" id="rules">
+  <h2>🛡️ নিয়ম ও নিরাপত্তা</h2>
+  <p><b>১.</b> সঠিক পণ্যের ছবি, দাম ও বিবরণ দিতে হবে।</p>
+  <p><b>২.</b> চোরাই, নকল, নিষিদ্ধ বা বেআইনি পণ্য পোস্ট করা যাবে না।</p>
+  <p><b>৩.</b> অন্যের ছবি বা ব্যক্তিগত তথ্য অনুমতি ছাড়া ব্যবহার করা যাবে না।</p>
+  <p><b>৪.</b> ডোনেশনের জিনিস বিনামূল্যে দিতে হবে; বিক্রি করা যাবে না।</p>
+  <p><b>৫.</b> প্রতারণা, হয়রানি বা সন্দেহজনক বিজ্ঞাপন রিপোর্ট করতে হবে।</p>
+  <p><b>৬.</b> লেনদেনের আগে পণ্য ও বিক্রেতার তথ্য যাচাই করুন।</p>
+  <div class="notice">এই ওয়েবসাইটের প্রাথমিক সংস্করণটি প্রদর্শনী। বাস্তবে বিজ্ঞাপন প্রকাশ, অ্যাকাউন্ট, অর্ডার, তথ্য সংরক্ষণ ও নিরাপদ লেনদেন চালু করতে সার্ভার ও প্রয়োজনীয় নিরাপত্তা ব্যবস্থা যুক্ত করতে হবে।</div>
+</section>
+</main>
+
+<footer>
+  <h2>Imran Fashion 🇧🇩</h2>
+  <p>Shop • Marketplace • Donation</p>
+  <p>ফ্যাশনের সাথে মানবতার বন্ধন।</p>
+  <p>© 2026 Imran Fashion. All rights reserved.</p>
+</footer>
+
+<script>
+function showDetail(name, price, description) {
+  alert(name + "\nদাম: " + price + "\n\n" + description);
+}
+function searchItems() {
+  const q = document.getElementById("searchInput").value.toLowerCase().trim();
+  document.querySelectorAll(".product").forEach(item => {
+    item.style.display = item.innerText.toLowerCase().includes(q) ? "" : "none";
+  });
+}
+document.getElementById("marketForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const f = new FormData(this);
+  const title = f.get("title");
+  const price = f.get("price");
+  const image = f.get("image");
+  const card = document.createElement("article");
+  card.className = "product";
+  const img = document.createElement("img");
+  img.src = image || "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500";
+  img.alt = title;
+  const info = document.createElement("div");
+  info.className = "product-info";
+  const h = document.createElement("h3"); h.textContent = title;
+  const p = document.createElement("div"); p.className = "price"; p.textContent = "৳ " + price;
+  const desc = document.createElement("p"); desc.className = "small";
+  desc.textContent = f.get("condition") + " • " + f.get("category");
+  const btn = document.createElement("button"); btn.className = "details";
+  btn.textContent = "বিস্তারিত";
+  btn.onclick = () => alert(title + "\nদাম: ৳ " + price + "\n" + f.get("description") + "\nযোগাযোগ: " + f.get("contact"));
+  info.append(h,p,desc,btn); card.append(img,info);
+  const list = document.getElementById("marketProducts");
+  if (list.querySelector(".empty")) list.innerHTML = "";
+  list.prepend(card);
+  this.reset();
+  alert("এই ব্রাউজারে বিজ্ঞাপনটি যোগ হয়েছে।");
+});
+document.getElementById("donationForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const f = new FormData(this);
+  const title = f.get("title");
+  const card = document.createElement("article");
+  card.className = "product";
+  const info = document.createElement("div"); info.className = "product-info";
+  const h = document.createElement("h3"); h.textContent = "💚 " + title;
+  const desc = document.createElement("p"); desc.className = "small";
+  desc.textContent = f.get("quantity") + " • " + f.get("condition");
+  const btn = document.createElement("button"); btn.className = "details";
+  btn.textContent = "বিস্তারিত";
+  btn.onclick = () => alert(title + "\nপরিমাণ: " + f.get("quantity") + "\nঅবস্থা: " + f.get("condition") + "\n" + f.get("description") + "\nযোগাযোগ: " + f.get("contact"));
+  info.append(h,desc,btn); card.append(info);
+  const list = document.getElementById("donationProducts");
+  if (list.querySelector(".empty")) list.innerHTML = "";
+  list.prepend(card);
+  this.reset();
+  alert("এই ব্রাউজারে ডোনেশন পোস্টটি যোগ হয়েছে।");
+});
+</script>
+</body>
+</html>
